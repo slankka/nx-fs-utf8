@@ -34,7 +34,8 @@ enum FsVersion : u32 {
      * by a displacement, so they need their own table. */
     FsVer_19_0_1_Fat32  = 7,
 
-    FsVer_Count         = 8,
+    FsVer_23_6_0_Exfat  = 8,
+    FsVer_Count         = 9,
 };
 
 struct FsOpcodeCheck {

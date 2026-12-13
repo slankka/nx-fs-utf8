@@ -10,7 +10,7 @@
  * under the terms and conditions of the GNU General Public License,
  * version 2, as published by the Free Software Foundation.
  *
- * Offset tables for each supported FS version (exFAT variants, 19.0.0–23.5.0).
+ * Offset tables for each supported FS version (exFAT variants, 19.0.0–23.6.0).
  *
  * Offsets derived from nx-filesystem-utf8 project's build_patches22.py.
  * All values are relative to the decompressed FS .text section. The KIP1
@@ -41,6 +41,8 @@ const u8 g_fs_hashes[FsVer_Count][8] = {
      * (BootImagePackage 0100000000000819). Verified 16/16 guards against
      * FS_proper.nso (NOS0, .text 0x1BF8A4). */
     { 0xD9, 0x4C, 0x68, 0x15, 0xF8, 0xF5, 0x0A, 0x20 },
+    /* FsVer_23_6_0_Exfat — FS.kip1 SHA256 18A5C20ACA04AD0C... */
+    { 0x18, 0xA5, 0xC2, 0x0A, 0xCA, 0x04, 0xAD, 0x0C },
 };
 
 /*
@@ -289,5 +291,29 @@ const FsCodecvtOffsets g_fs_codecvt_offsets[FsVer_Count] = {
         0x0, 0x0, 0x0,  /* F59: no exFAT anchor */
         /* rtld */
         0x275F0, -0x50, 0x54FFFD81,
+    },
+    /* FsVer_23_6_0_Exfat — hook regions moved by +0x2170 from 23.5.0;
+     * RTLD did not move, and the directory rejection immediate changed. */
+    {
+        { 0x1166D0, 0x116820, 0x1169F0, 0x116A30, 0x116A80, 0x116A90 },
+        { 0x10D934, 0x10DBE0, 0x10E734 },
+        0xEC1F0, 0xEC270, 0xEC1F4, 0xEC238,
+        26, 24, 9, 0,
+        0x116820 + UNI2OEM_CODE_SIZE,
+        0x1169F0 - (0x116820 + UNI2OEM_CODE_SIZE),
+        { 0x39C00008, 0x12001D0B }, 0x54000409,
+        0x10D8F0, 0x10DA00, 0xD10103FF, 0xA9BC7BFD,
+        0x10C5C0, 0xD10103FF,
+        {
+            { 0x10D8F4, 0xA9017BFD },
+            { 0x10D904, 0x528005C8 },
+            { 0x10DA14, 0x39400028 },
+            { 0x10C5E4, 0x7100053F },
+            { 0x10DB7C, 0xD10903FF },
+            { 0xEC270, 0xD2911BC1 },
+        },
+        0x10DB60, 0xA9BA7BFD,
+        0x0, 0x0, 0x0,
+        0x2F530, -0x4C, 0x54FFFDA1,
     },
 };
