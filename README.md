@@ -10,7 +10,19 @@ create `中文目录/往返测试.txt`, reopen it by name and see both names in 
 listings. The SD card stores standard UTF-16 long filenames that Windows,
 macOS and Linux can read.
 
-## Support matrix
+## Choose one installation method
+
+- **FS Overlay KIP** uses a compatible bootloader. Its support matrix and
+  installation instructions follow below.
+- **[Experimental Atmosphère sysmodule](sysmodule/README.md)** runs once at
+  boot2 and needs no custom loader. Build with `make sysmodule`. It has its
+  own FAT-only and exFAT-capable profiles. HOS 23.0.1 has passed filename
+  tests on hardware; other supported versions have been tested offline only.
+
+**Do not enable both, or combine either with fs-codepage.** Reboot after
+switching methods. The KIP hardware results below apply only to the KIP.
+
+## FS Overlay KIP support matrix
 
 One FS Overlay KIP works on **sysMMC and emuMMC**. The columns show **SD card
 formats**. For either format, select **FAT32 + exFAT** when installing HOS

@@ -111,9 +111,12 @@ export INCLUDE := $(foreach dir,$(INCLUDES),-I$(CURDIR)/$(dir)) \
 	$(foreach dir,$(SOURCES),-I$(CURDIR)/$(dir)) \
 	-I$(CURDIR)/$(BUILD)
 
-.PHONY: all clean $(BUILD)
+.PHONY: all clean sysmodule $(BUILD)
 
 all: $(BUILD)
+
+sysmodule:
+	$(PYTHON) sysmodule/build.py
 
 $(BUILD):
 	@mkdir -p $@
